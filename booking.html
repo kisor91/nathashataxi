@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsApp Booking | Nathasha Travel</title><style>
+:root{--navy:#071d55;--gold:#ffc928;--ink:#14213d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f5f8ff}
+.top{background:#061744;color:white;padding:10px 5%;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{background:white;box-shadow:0 4px 18px #06174412;position:sticky;top:0}
+nav{max-width:1100px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:900;color:var(--navy)}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#b88300}
+.links{display:flex;gap:8px;flex-wrap:wrap}.links a,.btn{padding:10px 14px;border-radius:25px;text-decoration:none;font-weight:800;font-size:13px;background:#eef3ff;color:var(--navy)}
+.links a.active,.btn{background:var(--gold);color:#071744}
+main{max-width:1100px;margin:28px auto;padding:0 18px}.card{background:white;padding:clamp(22px,4vw,40px);border-radius:22px;box-shadow:0 12px 35px #14213d10;margin-bottom:22px}
+h1,h2{color:var(--navy)}h1{font-size:clamp(28px,5vw,42px)}p{line-height:1.7;color:#53627b}
+.heroimg{width:100%;height:auto;border-radius:18px;display:block}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.tile{padding:20px;border:1px solid #e5ebf8;border-radius:16px;background:white}.tile b{display:block;color:var(--navy);margin:8px 0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}
+label{font-weight:800;font-size:13px;color:var(--navy)}input,select,textarea{padding:13px;border:1px solid #ccd7ed;border-radius:10px;font:inherit;width:100%;background:white}
+textarea{min-height:95px}button{border:0;cursor:pointer;font-size:16px;padding:15px;border-radius:11px;background:#24d366;color:#062b19;font-weight:900}
+footer{background:#061744;color:#dce6ff;text-align:center;padding:25px;line-height:1.8;font-size:13px}
+@media(max-width:650px){form{grid-template-columns:1fr}.full{grid-column:auto}.top{justify-content:center;text-align:center}}
+</style></head><body><div class="top">🚐 Safe Journey • Happy Memories <span>📍 Batticaloa & Kalmunai to Anywhere in Sri Lanka</span></div><header><nav><div class="brand">NATHASHA TRAVEL<small>VAN HIRE • TAXI • TOURS</small></div><div class="links"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="services.html">Services</a><a class="active" href="booking.html">WhatsApp Booking</a><a class="" href="contact.html">Contact</a></div></nav></header><main>
+<div class="card"><h1>WhatsApp Booking Form</h1><p>Fill in your travel details. Your booking request will open as a WhatsApp message to Nathasha Travel. Your trip is not confirmed until our team replies.</p>
+<form id="bookingForm">
+<div class="field"><label>Full name / Passenger name *</label><input id="name" required></div>
+<div class="field"><label>WhatsApp / Contact number with country code *</label><input id="phone" type="tel" placeholder="+44... / +94..." required></div>
+<div class="field"><label>Booking for *</label><select id="traveller" required><option value="">Select</option><option>Local passenger</option><option>Foreign visitor / Tourist</option><option>Passenger arriving from abroad</option></select></div>
+<div class="field"><label>Nationality / Country of residence</label><input id="nationality"></div>
+<div class="field"><label>Trip type *</label><select id="trip" required><option value="">Select</option><option>Airport pickup</option><option>Airport drop</option><option>One-way trip</option><option>Return trip</option><option>Tour / Multi-day trip</option><option>Wedding hire</option><option>Other</option></select></div>
+<div class="field"><label>Vehicle / AC preference *</label><select id="vehicle" required><option value="">Select</option><option>Hiace - AC</option><option>Hiace - Non-AC</option><option>Dolphin - AC</option><option>Dolphin - Non-AC</option><option>Any available van</option></select></div>
+<div class="field"><label>Travel date *</label><input id="date" type="date" required></div><div class="field"><label>Pickup time *</label><input id="time" type="time" required></div>
+<div class="field"><label>Pickup location / address *</label><input id="pickup" required></div><div class="field"><label>Destination / drop-off address *</label><input id="drop" required></div>
+<div class="field"><label>Number of passengers *</label><input id="passengers" type="number" min="1" required></div><div class="field"><label>Number of bags / luggage details</label><input id="bags"></div>
+<div class="field"><label>Return date</label><input id="returnDate" type="date"></div><div class="field"><label>Return / second pickup time</label><input id="returnTime" type="time"></div>
+<div class="field"><label>Airline / flight number</label><input id="airline" placeholder="e.g. UL 504"></div><div class="field"><label>Flight arrival / departure date</label><input id="flightDate" type="date"></div>
+<div class="field"><label>Flight arrival / departure time</label><input id="flightTime" type="time"></div><div class="field"><label>Airport terminal / meeting point</label><input id="terminal"></div>
+<div class="field full"><label>Flight ticket / itinerary (optional)</label><input id="ticket" type="file" accept="image/*,.pdf"><small>Send the ticket file separately in WhatsApp after the message opens.</small></div>
+<div class="field full"><label>Extra requirements / hotel details / stops / child seats</label><textarea id="notes"></textarea></div>
+<div class="field full"><button type="submit">📲 Send Booking on WhatsApp</button></div></form></div>
+<script>
+document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();
+const ids=['name','phone','traveller','nationality','trip','vehicle','date','time','pickup','drop','passengers','bags','returnDate','returnTime','airline','flightDate','flightTime','terminal','notes'];
+const labels=['Passenger name','Contact number','Booking for','Nationality / Country','Trip type','Vehicle / AC preference','Travel date','Pickup time','Pickup location','Destination','Passengers','Luggage','Return date','Return time','Airline / Flight number','Flight date','Flight time','Terminal / Meeting point','Extra requirements'];
+let lines=['🚐 *NATHASHA TRAVEL - BOOKING REQUEST*',''];ids.forEach((id,i)=>{let v=(document.getElementById(id).value||'').trim();lines.push(labels[i]+': '+(v||'Not provided'));});
+let f=document.getElementById('ticket').files[0];if(f)lines.push('Ticket selected: '+f.name+' (I will send the file separately.)');
+lines.push('','Please confirm availability and send your quotation. Thank you!');
+window.open('https://wa.me/94770750616?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');});
+</script></main><footer><b>NATHASHA TRAVEL</b><br>Safe Journey • Happy Memories<br>Batticaloa & Kalmunai to Anywhere in Sri Lanka<br>077 075 0616 • 075 286 2654</footer></body></html>
